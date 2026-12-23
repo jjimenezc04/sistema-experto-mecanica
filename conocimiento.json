@@ -1,0 +1,237 @@
+{
+  "metadatos": {
+    "dominio": "Diagnóstico de averías automotrices",
+    "version": "1.0",
+    "subsistemas": ["Sistema Eléctrico y Arranque", "Frenos y Suspensión", "Motor y Refrigeración"]
+  },
+  "hechos_iniciales": {
+    "coche_no_arranca": "El motor no llega a ponerse en marcha al girar la llave o pulsar el botón",
+    "sonido_clic_arrancar": "Se escucha un 'clic' rápido o chasquido metálico al intentar arrancar",
+    "motor_gira_lento": "El motor de arranque gira con mucha pesadez o lentitud",
+    "luces_debiles": "Las luces del cuadro o los faros tienen poca intensidad o parpadean",
+    "testigo_bateria_encendido": "El testigo rojo de la batería permanece encendido con el motor en marcha",
+    "chirrido_agudo_frenar": "Se escucha un chirrido metálico agudo al pisar el pedal del freno",
+    "roce_grave_frenar": "Se escucha un sonido grave de rozamiento metal contra metal al frenar",
+    "pedal_freno_esponjoso": "El pedal del freno se hunde demasiado o tiene tacto blando/esponjoso",
+    "vibracion_volante_frenar": "El volante vibra notablemente al frenar a velocidad media o alta",
+    "coche_balancea_baches": "El coche rebota o se balancea en exceso tras pasar un bache o badén",
+    "desgaste_irregular_neumaticos": "Los neumáticos presentan desgaste desigual en los bordes o zonas planas",
+    "temperatura_motor_alta": "La aguja de temperatura sube a la zona roja o salta aviso de sobrecalentamiento",
+    "humo_blanco_capo": "Sale vapor o humo blanco denso por debajo del capó",
+    "fuga_liquido_coloreado": "Hay manchas de líquido verde, rosa o naranja debajo del vehículo",
+    "ralenti_inestable": "El motor tiembla o las revoluciones suben y bajan solas estando detenido",
+    "perdida_potencia_acelerar": "El coche responde con torpeza y le cuesta ganar velocidad al pisar el acelerador"
+  },
+  "hechos_intermedios": {
+    "fallo_circuito_arranque": "Anomalía detectada en el circuito primario de arranque",
+    "deficit_energia_electrica": "Caída de tensión o insuficiencia de suministro eléctrico",
+    "desgaste_componentes_friccion": "Desgaste crítico en los elementos de fricción del sistema de frenado",
+    "anomalia_hidraulica_frenos": "Pérdida de presión o presencia de aire/fugas en el circuito hidráulico",
+    "fallo_amortiguacion": "Pérdida de capacidad de absorción en el sistema de suspensión",
+    "sobrecalentamiento_activo": "El sistema de refrigeración no logra disipar el calor del motor",
+    "combustion_deficiente": "Mezcla aire-combustible incorrecta o fallo de encendido en cilindros"
+  },
+  "reglas": [
+    {
+      "id": "R01",
+      "subsistema": "Sistema Eléctrico y Arranque",
+      "descripcion": "Identificar fallo en el circuito de arranque por falta de encendido y chasquido",
+      "condiciones": ["coche_no_arranca", "sonido_clic_arrancar"],
+      "conclusion": "fallo_circuito_arranque",
+      "es_diagnostico_final": false,
+      "recomendacion": ""
+    },
+    {
+      "id": "R02",
+      "subsistema": "Sistema Eléctrico y Arranque",
+      "descripcion": "Identificar déficit eléctrico general por baja intensidad lumínica y arranque lento",
+      "condiciones": ["motor_gira_lento", "luces_debiles"],
+      "conclusion": "deficit_energia_electrica",
+      "es_diagnostico_final": false,
+      "recomendacion": ""
+    },
+    {
+      "id": "R03",
+      "subsistema": "Sistema Eléctrico y Arranque",
+      "descripcion": "Identificar déficit eléctrico por testigo de carga encendido y luces débiles",
+      "condiciones": ["testigo_bateria_encendido", "luces_debiles"],
+      "conclusion": "deficit_energia_electrica",
+      "es_diagnostico_final": false,
+      "recomendacion": ""
+    },
+    {
+      "id": "R04",
+      "subsistema": "Sistema Eléctrico y Arranque",
+      "descripcion": "Diagnóstico final de batería descargada o agotada",
+      "condiciones": ["fallo_circuito_arranque", "luces_debiles"],
+      "conclusion": "diagnostico_bateria_agotada",
+      "es_diagnostico_final": true,
+      "recomendacion": "Medir tensión de batería con polímetro (<12.2V indica descarga). Arrancar con pinzas y comprobar si recupera carga o sustituir la batería."
+    },
+    {
+      "id": "R05",
+      "subsistema": "Sistema Eléctrico y Arranque",
+      "descripcion": "Diagnóstico final de batería sulfatada o con bornes flojos",
+      "condiciones": ["deficit_energia_electrica", "coche_no_arranca"],
+      "conclusion": "diagnostico_bornes_o_bateria",
+      "es_diagnostico_final": true,
+      "recomendacion": "Revisar apriete y limpieza de los bornes de la batería. Si están limpios y firmes, sustituir la batería."
+    },
+    {
+      "id": "R06",
+      "subsistema": "Sistema Eléctrico y Arranque",
+      "descripcion": "Diagnóstico final de avería en el motor de arranque (bendix o escobillas)",
+      "condiciones": ["fallo_circuito_arranque"],
+      "condiciones_negadas": ["luces_debiles"],
+      "conclusion": "diagnostico_motor_arranque",
+      "es_diagnostico_final": true,
+      "recomendacion": "Las luces tienen buena intensidad pero suena un clic sin girar: el solenoide o las escobillas del motor de arranque están bloqueados. Acudir al taller para reparación o sustitución."
+    },
+    {
+      "id": "R07",
+      "subsistema": "Sistema Eléctrico y Arranque",
+      "descripcion": "Diagnóstico final de fallo en el alternador",
+      "condiciones": ["deficit_energia_electrica", "testigo_bateria_encendido"],
+      "conclusion": "diagnostico_alternador_averiado",
+      "es_diagnostico_final": true,
+      "recomendacion": "El alternador no está recargando la batería en marcha. Comprobar tensión con motor encendido (debe estar entre 13.8V y 14.4V) y revisar correa auxiliar o regulador."
+    },
+    {
+      "id": "R08",
+      "subsistema": "Frenos y Suspensión",
+      "descripcion": "Detectar desgaste en elementos de fricción de frenos",
+      "condiciones": ["chirrido_agudo_frenar"],
+      "conclusion": "desgaste_componentes_friccion",
+      "es_diagnostico_final": false,
+      "recomendacion": ""
+    },
+    {
+      "id": "R09",
+      "subsistema": "Frenos y Suspensión",
+      "descripcion": "Detectar desgaste severo en elementos de fricción de frenos",
+      "condiciones": ["roce_grave_frenar"],
+      "conclusion": "desgaste_componentes_friccion",
+      "es_diagnostico_final": false,
+      "recomendacion": ""
+    },
+    {
+      "id": "R10",
+      "subsistema": "Frenos y Suspensión",
+      "descripcion": "Detectar anomalía en la presión hidráulica del sistema de frenado",
+      "condiciones": ["pedal_freno_esponjoso"],
+      "conclusion": "anomalia_hidraulica_frenos",
+      "es_diagnostico_final": false,
+      "recomendacion": ""
+    },
+    {
+      "id": "R11",
+      "subsistema": "Frenos y Suspensión",
+      "descripcion": "Detectar deterioro en el sistema de amortiguación",
+      "condiciones": ["coche_balancea_baches"],
+      "conclusion": "fallo_amortiguacion",
+      "es_diagnostico_final": false,
+      "recomendacion": ""
+    },
+    {
+      "id": "R12",
+      "subsistema": "Frenos y Suspensión",
+      "descripcion": "Diagnóstico final de pastillas de freno gastadas (aviso acústico)",
+      "condiciones": ["desgaste_componentes_friccion", "chirrido_agudo_frenar"],
+      "conclusion": "diagnostico_pastillas_gastadas",
+      "es_diagnostico_final": true,
+      "recomendacion": "El avisador acústico de las pastillas está tocando el disco. Sustituir juego de pastillas de freno del eje afectado antes de dañar los discos."
+    },
+    {
+      "id": "R13",
+      "subsistema": "Frenos y Suspensión",
+      "descripcion": "Diagnóstico final de discos de freno alabeados o dañados",
+      "condiciones": ["desgaste_componentes_friccion", "vibracion_volante_frenar"],
+      "conclusion": "diagnostico_discos_alabeados",
+      "es_diagnostico_final": true,
+      "recomendacion": "Los discos de freno presentan deformación térmica o surcos profundos. Sustituir discos y pastillas conjuntamente."
+    },
+    {
+      "id": "R14",
+      "subsistema": "Frenos y Suspensión",
+      "descripcion": "Diagnóstico crítico por fricción directa metal-metal",
+      "condiciones": ["desgaste_componentes_friccion", "roce_grave_frenar"],
+      "conclusion": "diagnostico_frenos_critico",
+      "es_diagnostico_final": true,
+      "recomendacion": "PELIGRO: Material de fricción agotado por completo. Inmovilizar el vehículo o trasladar en grúa para cambio urgente de discos y pastillas."
+    },
+    {
+      "id": "R15",
+      "subsistema": "Frenos y Suspensión",
+      "descripcion": "Diagnóstico final de aire o humedad en el líquido de frenos",
+      "condiciones": ["anomalia_hidraulica_frenos", "pedal_freno_esponjoso"],
+      "conclusion": "diagnostico_purga_liquido_frenos",
+      "es_diagnostico_final": true,
+      "recomendacion": "Comprobar nivel en el depósito de líquido de frenos. Realizar purgado del circuito y sustitución del líquido (DOT 4) si tiene más de 2 años."
+    },
+    {
+      "id": "R16",
+      "subsistema": "Frenos y Suspensión",
+      "descripcion": "Diagnóstico final de amortiguadores vencidos",
+      "condiciones": ["fallo_amortiguacion", "desgaste_irregular_neumaticos"],
+      "conclusion": "diagnostico_amortiguadores_gastados",
+      "es_diagnostico_final": true,
+      "recomendacion": "Los amortiguadores han perdido retención hidráulica provocando rebotes y desgaste en diente de sierra en las ruedas. Sustituir amortiguadores por parejas (mismo eje) y alinear dirección."
+    },
+    {
+      "id": "R17",
+      "subsistema": "Motor y Refrigeración",
+      "descripcion": "Detectar episodio de sobrecalentamiento activo del motor",
+      "condiciones": ["temperatura_motor_alta"],
+      "conclusion": "sobrecalentamiento_activo",
+      "es_diagnostico_final": false,
+      "recomendacion": ""
+    },
+    {
+      "id": "R18",
+      "subsistema": "Motor y Refrigeración",
+      "descripcion": "Detectar problema de combustión o encendido irregular",
+      "condiciones": ["ralenti_inestable", "perdida_potencia_acelerar"],
+      "conclusion": "combustion_deficiente",
+      "es_diagnostico_final": false,
+      "recomendacion": ""
+    },
+    {
+      "id": "R19",
+      "subsistema": "Motor y Refrigeración",
+      "descripcion": "Diagnóstico final de fuga en el circuito de refrigeración",
+      "condiciones": ["sobrecalentamiento_activo", "fuga_liquido_coloreado"],
+      "conclusion": "diagnostico_fuga_refrigerante",
+      "es_diagnostico_final": true,
+      "recomendacion": "Detener el motor inmediatamente para evitar daños en la culata. Revisar manguitos, abrazaderas, radiador y bomba de agua en busca de fugas de anticongelante."
+    },
+    {
+      "id": "R20",
+      "subsistema": "Motor y Refrigeración",
+      "descripcion": "Diagnóstico final de termostato bloqueado cerrado o fallo de electroventilador",
+      "condiciones": ["sobrecalentamiento_activo", "humo_blanco_capo"],
+      "conclusion": "diagnostico_termostato_o_ventilador",
+      "es_diagnostico_final": true,
+      "recomendacion": "El refrigerante está hirviendo por falta de circulación o ventilación. Verificar si salta el electroventilador y sustituir el termostato si permanece cerrado."
+    },
+    {
+      "id": "R21",
+      "subsistema": "Motor y Refrigeración",
+      "descripcion": "Diagnóstico final de fallo en bujías o bobinas de encendido",
+      "condiciones": ["combustion_deficiente"],
+      "condiciones_negadas": ["humo_blanco_capo"],
+      "conclusion": "diagnostico_bujias_bobinas",
+      "es_diagnostico_final": true,
+      "recomendacion": "Fallo de chispa en uno o más cilindros (misfire). Revisar estado de las bujías, cables y bobinas de encendido; leer códigos P030X mediante escáner OBD-II."
+    },
+    {
+      "id": "R22",
+      "subsistema": "Motor y Refrigeración",
+      "descripcion": "Diagnóstico final de filtro de aire/combustible obstruido o inyectores sucios",
+      "condiciones": ["perdida_potencia_acelerar"],
+      "condiciones_negadas": ["ralenti_inestable", "temperatura_motor_alta"],
+      "conclusion": "diagnostico_admision_inyeccion",
+      "es_diagnostico_final": true,
+      "recomendacion": "Comprobar limpieza del filtro de aire y estado del filtro de combustible. Si ambos están limpios, revisar caudalímetro (sensor MAF) o realizar limpieza de inyectores."
+    }
+  ]
+}
